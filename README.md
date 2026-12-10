@@ -2,7 +2,7 @@
 
 本项目复现并扩展课程 Project 2 的全部任务：在统一的 Iris 数据与模型训练流程上，使用 Matplotlib 绘制二维决策区域、分类别概率图、三维决策平面、三维概率场，并实现保存参数状态的学习过程回放。实验报告位于 `report/`，全部结果可由一条命令重新生成。
 
-**GitHub 仓库：** https://github.com/mw7662772-boop/project2-iris-visualization
+**GitHub 仓库：** https://github.com/mw7662772-boop/python-project2
 
 ## 1. 项目功能
 
@@ -119,7 +119,7 @@ python -m unittest discover -s tests -v
 tectonic -X compile report/main.tex
 ```
 
-提交前请在封面补充姓名、学号、专业、实验日期等个人信息，并确认 GitHub 仓库已向课程教师和助教开放读取权限。
+报告封面已填写姓名林若翀、学号 2025681083、专业 25人工智能IEEE01。提交前请核对实验日期，并确认 GitHub 仓库已向课程教师和助教开放读取权限。
 
 ## 8. 本人实现说明
 
