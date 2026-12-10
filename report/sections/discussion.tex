@@ -1,0 +1,29 @@
+\section{Discussion}
+\subsection*{误分类证据与原因分析}
+表~\ref{tab:errors} 列出程序写入 \texttt{metrics.json} 的验证集错误。两种模型共同误判 Iris 原始行 77 和 106，它们都位于 versicolor/virginica 的重叠带；逻辑回归额外误判行 133、134。setosa 未出现在错误表中，与二维区域图的清晰分离一致。
+
+\begin{table}[H]
+\centering\small
+\caption{留出集误分类样本（长度、宽度单位均为 cm）}\label{tab:errors}
+\begin{tabular}{cccccl}
+\toprule
+原始行 & $x_3$ & $x_4$ & 实际类别 & 预测类别 & 误判模型 \\
+\midrule
+77 & 5.0 & 1.7 & versicolor & virginica & 两者 \\
+106 & 4.5 & 1.7 & virginica & versicolor & 两者 \\
+133 & 5.1 & 1.5 & virginica & versicolor & 逻辑回归 \\
+134 & 5.6 & 1.4 & virginica & versicolor & 逻辑回归 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+值得注意的是，随机森林对行 106 的错误预测概率约为 0.8207，属于“高置信但错误”。这提醒我概率图呈现的是模型自身判断，并非正确率保证；类别重叠、训练样本有限或树集成投票偏差均可能造成这种现象。后续可增加混淆矩阵、重复分层划分或交叉验证，区分偶然划分差异与稳定性能差异。
+
+\subsection*{本人贡献}
+本人完成了四个必需绘图函数及坐标、单位、图例、离散类别色和固定概率色阶；在题目给定训练流程之外，新增：（1）保存状态的四快照与 31 帧 GIF 回放；（2）准确率曲线与快照 epoch 联动；（3）误分类样本和三维系数自动记录；（4）验证平面公式、概率归一性及回放终态的自动化测试；（5）可复现 README、真实 Git 提交和本报告。Task 4 的状态文件与历史数据来自题目，扩展实现和分析为本人完成。
+
+\subsection*{局限与改进反思}
+本实验仍存在三点局限。第一，二维评价只利用花瓣长度和宽度，不能代表四个特征全部可用时的性能；第二，三维图使用全部 100 条二元样本拟合，只解释几何，不能提供独立泛化误差；第三，静态三维视角存在遮挡，可用交互旋转或概率切片补充。Task 4 还表明终态并非验证最优，实际模型选择应保存并比较验证最佳 checkpoint，同时避免反复根据同一验证集调参造成信息泄漏。
+
+\subsection*{复现核验}
+运行 \texttt{python main.py --completed} 后，六个核心绘图调用、三个 Task 4 输出和指标文件全部生成，程序报告 \texttt{Unfinished plotting calls: 0}。\texttt{python -m unittest discover -s tests -v} 的 3 项测试均通过，分别检查二维坐标/概率、三维平面上 $s=0$ 与 $q=0.5$、以及第 300 状态准确率与 CSV 历史一致。最终图均经视觉检查，未发现坐标缺失、色阶不一致或空白输出。

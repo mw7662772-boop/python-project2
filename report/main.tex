@@ -1,0 +1,100 @@
+% 深圳大学实验报告：Project 2 分类器可视化
+% 编译：tectonic -X compile report/main.tex
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Microsoft YaHei}]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\usepackage{geometry}
+\geometry{a4paper,left=2.2cm,right=2.2cm,top=2.1cm,bottom=2.1cm}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!65!black,
+ bookmarks=true,bookmarksnumbered=true,unicode=true]{hyperref}
+\hypersetup{pdftitle={Project 2：基于 Matplotlib 的鸢尾花分类器可视化},
+ pdfsubject={Python 程序设计实验报告},pdfkeywords={Matplotlib,Iris,分类器,可视化}}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\linespread{1.08}
+\setlist[itemize]{itemsep=0.15em,topsep=0.25em,leftmargin=2em}
+\setlist[enumerate]{itemsep=0.15em,topsep=0.25em,leftmargin=2em}
+\renewcommand{\arraystretch}{1.15}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\pagestyle{fancy}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.6cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.35cm]
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{Matplotlib分类器可视化}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{请填写}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{请填写}}
+    \hspace{0.5cm}\textbf{学号}
+    \underline{\makebox[3cm][c]{请填写}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026年12月}}}\\[0.5cm]
+    {\Large\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026年12月10日}}}\\[1.2cm]
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\setcounter{page}{1}
+\input{sections/objectives-overview}
+\input{sections/implementations}
+\input{sections/results}
+\input{sections/discussion}
+
+\newpage
+% 批阅与成绩评定页（不计入正文页数）
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[thick] ($(current page.north west)+(2cm,-3cm)$)
+    rectangle ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+\vspace{1cm}
+\noindent\textbf{指导教师批阅意见：}\vspace{6cm}\hfill
+
+\vspace{1cm}
+\noindent\textbf{成绩评定：}\vspace{2cm}\hfill
+
+\vspace{1cm}
+\noindent\hfill\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+\hfill\textbf{年}\quad\quad\textbf{月}\quad\quad\textbf{日}\quad
+\vspace{1cm}
+
+\noindent\textbf{备注：}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,inner sep=0pt,text width=\dimexpr\paperwidth-4cm\relax]
+    at ($(current page.south west)+(2cm,3.1cm)$) {
+      \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+        \small\noindent\textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+        \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后10日内。
+      \end{minipage}};
+\end{tikzpicture}
+
+\end{document}

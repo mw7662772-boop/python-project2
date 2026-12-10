@@ -1,0 +1,28 @@
+\section{Implementations}
+\subsection*{二维区域与概率编码}
+\texttt{plot\_regions} 使用 \texttt{contourf} 填充模型在探针上的离散类别，再用 \texttt{scatter} 叠加 150 朵观测花。背景色与观测点均固定 setosa 为蓝色、versicolor 为橙色、virginica 为绿色，因此点与背景不一致可直观提示预测冲突。\texttt{plot\_probabilities} 对每个类别读取对应概率层，以 20 个固定间隔填充 $[0,1]$，叠加白色 $0.5$ 等值线，并为每幅面板给出相同刻度的颜色条。概率列按 \texttt{model.classes\_} 解释，而不是凭位置猜测类别。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.495\linewidth}
+  \centering\includegraphics[width=\linewidth]{../outputs/logistic_regions.png}\\[-0.2em]
+  \small (a) 逻辑回归：斜向、平滑的类别分界
+\end{minipage}\hfill
+\begin{minipage}{0.495\linewidth}
+  \centering\includegraphics[width=\linewidth]{../outputs/forest_regions.png}\\[-0.2em]
+  \small (b) 随机森林：轴对齐的阶梯状分界
+\end{minipage}
+\caption{Task 1：两种分类器在相同 $x_3$、$x_4$ 坐标下的预测区域与观测花}\label{fig:regions}
+\end{figure}
+
+图~\ref{fig:regions} 中，setosa 区域与其他两类明显分离；versicolor 与 virginica 在中高花瓣长度区域重叠。逻辑回归的多分类得分产生连续、近似直线的区域边界，随机森林则因树的分裂规则形成矩形小块。
+
+\subsection*{三维平面与概率探针}
+二分类逻辑回归的线性得分为
+\begin{equation}
+ s=w_2x_2+w_3x_3+w_4x_4+b,\qquad q=P(\mathrm{virginica})=\frac{1}{1+e^{-s}}.
+ \label{eq:logistic}
+\end{equation}
+由式~\eqref{eq:logistic} 可知 $q=0.5$ 等价于 $s=0$。\texttt{plot\_boundary\_3d} 在 $x_2$、$x_3$ 网格上逐点求 $x_4=-(w_2x_2+w_3x_3+b)/w_4$ 并调用 \texttt{plot\_surface}。\texttt{plot\_probability\_3d} 则构造 $11\times15\times11$ 个探针；由于 \texttt{classes\_=[1,2]}，第二列概率才是 virginica。Task 4 的 \texttt{draw\_frame} 对每个保存状态计算 $(Z W+b).\mathrm{argmax}$，其中 $Z$ 由同一训练集标准化器变换，显示时仍使用原始厘米坐标。
+
+\newpage

@@ -1,0 +1,75 @@
+\section{Results}
+\subsection*{Task 1：概率图与验证集比较}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{../outputs/logistic_probabilities.png}
+\caption{逻辑回归的 setosa、versicolor、virginica 概率面板；颜色条统一为 0--1}\label{fig:logistic-prob}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{../outputs/forest_probabilities.png}
+\caption{随机森林的三类概率面板；概率呈块状并含局部高置信区域}\label{fig:forest-prob}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{相同 45 条留出样本上的验证结果}\label{tab:accuracy}
+\begin{tabular}{lcccc}
+\toprule
+分类器 & 正确数 & 错误数 & 准确率 & 图中主要特征 \\
+\midrule
+逻辑回归 & 41/45 & 4 & 91.1\% & 概率连续变化，边界近似直线 \\
+随机森林 & 43/45 & 2 & 95.6\% & 概率与区域呈轴对齐块状 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两幅概率图解释了区域图的来源：每点由最大概率类别决定背景，而非仅按最近观测点着色。逻辑回归的等概率线平滑推进；随机森林在 versicolor/virginica 重叠区出现不规则概率岛。随机森林本次多正确 2 朵，准确率相差 4.5 个百分点，但 45 条验证样本较少，不能据此断言其在所有划分上必然更优。
+
+\newpage
+\subsection*{Task 2：三维决策平面}
+实际拟合得到
+\[
+ s=-0.606888x_2+2.794962x_3+2.437415x_4-15.980358.
+\]
+例如固定 $x_2=3.00$ cm、$x_3=5.00$ cm，解得边界处 $x_4\approx1.5698$ cm；代入模型的线性得分约为 0，故两类概率均为 0.5。图~\ref{fig:boundary} 的灰色平面是所有此类平分解的集合，而非对观测点拟合出的回归曲面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{../outputs/boundary_3d.png}
+\caption{Task 2：二分类逻辑回归的 $q=0.5$ 决策平面与 100 朵观测花}\label{fig:boundary}
+\end{figure}
+
+平面上方和下方分别对应 virginica 与 versicolor 的优势区域（以当前视角观察）。由于 $w_3,w_4$ 为正，花瓣长度或宽度增大通常会提高 virginica 的线性得分；$w_2$ 为负，则萼片宽度的作用相反。该解释针对此三维模型及其特征方向，不与仅使用两个花瓣特征的 Task 1 系数混用。
+
+\newpage
+\subsection*{Task 3：三维概率场}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\linewidth]{../outputs/probability_3d.png}
+\caption{Task 3：1815 个探针的 virginica 概率；描边大点为观测花}\label{fig:probability3d}
+\end{figure}
+
+图~\ref{fig:probability3d} 将式~\eqref{eq:logistic} 的概率直接编码为颜色：紫色表示 $q$ 接近 0，黄绿色表示 $q$ 接近 1，中间色表示模型犹豫。概率沿决策面的法线方向变化，而平行于 $s=0$ 平面移动时线性得分不变，因此同一平面上的点具有相同 $q$。与 Task 2 仅显示“平分解”相比，本图进一步显示离边界越远，置信度通常越高；接近边界的样本即使被分对，其预测也可能并不稳定。
+
+三维投影视角会遮挡部分探针，因此本图用于理解几何趋势，而不是逐点读取所有概率。颜色条固定为 0--1，可与其他概率图进行数值尺度上的比较。
+
+\newpage
+\subsection*{Task 4：学习状态回放（本人扩展）}
+本扩展回答“固定样本与坐标下，保存的参数更新如何改变预测区域和准确率”。程序不重训状态模型，而是逐帧读取 $(W,b)$，并将同一标准化探针网格恢复为原厘米坐标显示。图~\ref{fig:replay} 选取初始、早期、中期和终态，完整变化另存为 \texttt{outputs/learning\_replay.gif}（31 帧）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{../outputs/learning_replay.png}
+\caption{Task 4：epoch 0、15、100、300 的决策区域及对应准确率}\label{fig:replay}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.69\linewidth]{../outputs/learning_accuracy.png}
+\caption{301 个保存状态的训练与验证准确率；红点对应快照 epoch}\label{fig:learning-acc}
+\end{figure}
+
+初始训练/验证准确率均为 26.7\%；epoch 15 为 70.5\%/68.9\%，epoch 100 为 96.2\%/93.3\%，epoch 300 为 97.1\%/91.1\%。快照显示 setosa 区域最先稳定，versicolor/virginica 边界随后持续移动。训练准确率总体上升，但验证准确率并非单调：历史中最佳值为 95.6\%，首次出现在 epoch 125，终态反而回落，说明不能默认“训练越久，留出集表现越好”。
+
+\newpage
