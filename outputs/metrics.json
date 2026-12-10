@@ -1,0 +1,125 @@
+{
+  "dataset": "Iris (150 flowers)",
+  "features_2d": [
+    "petal length x3 (cm)",
+    "petal width x4 (cm)"
+  ],
+  "split": {
+    "random_state": 42,
+    "test_size": 0.3,
+    "stratified": true,
+    "training_rows": 105,
+    "validation_rows": 45
+  },
+  "classifiers": {
+    "logistic": {
+      "validation_correct": 41,
+      "validation_total": 45,
+      "validation_accuracy": 0.9111111111111111,
+      "class_order": [
+        0,
+        1,
+        2
+      ],
+      "misclassified_validation_flowers": [
+        {
+          "iris_row": 133,
+          "petal_length_cm": 5.1,
+          "petal_width_cm": 1.5,
+          "actual": "virginica",
+          "predicted": "versicolor",
+          "predicted_probability": 0.6201477651717237
+        },
+        {
+          "iris_row": 134,
+          "petal_length_cm": 5.6,
+          "petal_width_cm": 1.4,
+          "actual": "virginica",
+          "predicted": "versicolor",
+          "predicted_probability": 0.5959005222525221
+        },
+        {
+          "iris_row": 77,
+          "petal_length_cm": 5.0,
+          "petal_width_cm": 1.7,
+          "actual": "versicolor",
+          "predicted": "virginica",
+          "predicted_probability": 0.547360460777772
+        },
+        {
+          "iris_row": 106,
+          "petal_length_cm": 4.5,
+          "petal_width_cm": 1.7,
+          "actual": "virginica",
+          "predicted": "versicolor",
+          "predicted_probability": 0.5734038344281609
+        }
+      ]
+    },
+    "forest": {
+      "validation_correct": 43,
+      "validation_total": 45,
+      "validation_accuracy": 0.9555555555555556,
+      "class_order": [
+        0,
+        1,
+        2
+      ],
+      "misclassified_validation_flowers": [
+        {
+          "iris_row": 77,
+          "petal_length_cm": 5.0,
+          "petal_width_cm": 1.7,
+          "actual": "versicolor",
+          "predicted": "virginica",
+          "predicted_probability": 0.56
+        },
+        {
+          "iris_row": 106,
+          "petal_length_cm": 4.5,
+          "petal_width_cm": 1.7,
+          "actual": "virginica",
+          "predicted": "versicolor",
+          "predicted_probability": 0.8207142857142854
+        }
+      ]
+    }
+  },
+  "binary_3d_model": {
+    "training_rows": 100,
+    "class_order": [
+      1,
+      2
+    ],
+    "features": [
+      "sepal width x2 (cm)",
+      "petal length x3 (cm)",
+      "petal width x4 (cm)"
+    ],
+    "coefficients": [
+      -0.6068884868231872,
+      2.794962156159847,
+      2.4374146967582386
+    ],
+    "intercept": -15.980358188671964
+  },
+  "task_4": {
+    "epochs": 301,
+    "snapshot_epochs": [
+      0,
+      15,
+      100,
+      300
+    ],
+    "initial": {
+      "train_accuracy": 0.26666666666666666,
+      "val_accuracy": 0.26666666666666666
+    },
+    "final": {
+      "train_accuracy": 0.9714285714285714,
+      "val_accuracy": 0.9111111111111111
+    },
+    "best_validation_accuracy": 0.9555555555555556,
+    "best_validation_epoch": 125
+  }
+}
