@@ -36,8 +36,9 @@ project2/
 │  └─ test_tasks.py            # 坐标、概率、平面公式与回放终态测试
 ├─ outputs/                    # 程序生成的 PNG、GIF 与 metrics.json
 └─ report/
-   ├─ main.tex                 # 深圳大学模板实验报告
-   └─ Experiment_Report.pdf    # 编译后的实验报告
+   ├─ main.tex                       # 深圳大学模板实验报告
+   ├─ 2025681083林若翀project2-最终版.pdf   # 按学号姓名命名的最终提交版
+   └─ Experiment_Report.pdf          # 同内容的编译报告备份
 ```
 
 核心函数：
@@ -119,7 +120,7 @@ python -m unittest discover -s tests -v
 tectonic -X compile report/main.tex
 ```
 
-报告封面已填写姓名林若翀、学号 2025681083、专业 25人工智能IEEE01。提交前请核对实验日期，并确认 GitHub 仓库已向课程教师和助教开放读取权限。
+报告封面已填写姓名林若翀、学号 2025681083、专业 25人工智能IEEE01，实验时间与提交时间均为 2026 年 12 月 10 日。GitHub 仓库当前为公开仓库，教师和助教可直接读取。
 
 ## 8. 本人实现说明
 
