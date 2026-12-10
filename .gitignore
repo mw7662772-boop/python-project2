@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+__MACOSX/
+
+# Intermediate and QA files
+task-*-text.json
+outputs/contact-sheet.jpg
+report-qa/
+report-template/
+tools/
+tools-msvc/
+*.zip
+
+# LaTeX intermediates (keep the final PDF)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
